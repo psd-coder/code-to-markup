@@ -1,7 +1,7 @@
 importScripts("https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js");
 
 if (workbox) {
-  const APP_CACHE = "app-v5";
+  const APP_CACHE = "app-v7";
   const CDN_CACHE = "cdn-v1";
 
   // Dynamically determine base path
@@ -22,8 +22,8 @@ if (workbox) {
   // Navigation route for SPA - handles all navigation requests
   workbox.routing.registerRoute(
     new workbox.routing.NavigationRoute(
-      workbox.precaching.createHandlerBoundToURL(`${BASE_PATH}/index.html`)
-    )
+      workbox.precaching.createHandlerBoundToURL(`${BASE_PATH}/index.html`),
+    ),
   );
 
   // Cache other same-origin resources
@@ -42,7 +42,7 @@ if (workbox) {
           purgeOnQuotaError: true,
         }),
       ],
-    })
+    }),
   );
 
   workbox.routing.registerRoute(
@@ -55,7 +55,7 @@ if (workbox) {
           purgeOnQuotaError: true,
         }),
       ],
-    })
+    }),
   );
 
   self.addEventListener("message", (e) => {
