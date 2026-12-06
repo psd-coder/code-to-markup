@@ -19,7 +19,7 @@ Convert your code snippets into beautifully highlighted HTML markup for static w
 
 ## 🚀 Live Demo
 
-Try it now: [https://psd-coder.github.io/code-to-markup/](https://psd-coder.github.io/code-to-markup/)
+Try it now: [https://code-to-markup.psdcoder.dev/](https://code-to-markup.psdcoder.dev/)
 
 ## 🎯 Use Cases
 

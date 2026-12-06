@@ -1,6 +1,6 @@
 import Alpine from "https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/+esm";
 
-const APP_URL = "https://psd-coder.github.io/code-to-markup/";
+const APP_URL = "https://code-to-markup.psdcoder.dev/";
 const FALLBACK_HIGHLIGHTER = "shiki";
 const FALLBACK_LANGUAGE = "yaml";
 const FALLBACK_THEME = "github-dark";
@@ -554,7 +554,10 @@ function urlSafeBtoa(data) {
     .replaceAll("/", "_");
 }
 
-if ("serviceWorker" in navigator) {
+if (
+  "serviceWorker" in navigator &&
+  location.hostname !== "psd-coder.github.io"
+) {
   function showUpdatePrompt(worker) {
     if (
       confirm(

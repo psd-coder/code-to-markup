@@ -1,11 +1,51 @@
-importScripts("https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js");
+const IS_OLD_HOST = self.location.hostname === "psd-coder.github.io";
+const NEW_ORIGIN = "https://code-to-markup.psdcoder.dev";
 
-if (workbox) {
-  const APP_CACHE = "app-v7";
+if (!IS_OLD_HOST) {
+  importScripts(
+    "https://cdn.jsdelivr.net/npm/workbox-sw@7/build/workbox-sw.js",
+  );
+}
+
+// The app moved to code-to-markup.psdcoder.dev. On the old host the worker
+// removes itself and sends open tabs to the new domain. Other projects share
+// this origin, so only this app's caches are deleted.
+if (IS_OLD_HOST) {
+  self.addEventListener("install", () => self.skipWaiting());
+  self.addEventListener("activate", (e) => {
+    e.waitUntil(
+      (async () => {
+        const scope = self.registration.scope;
+        const keys = await caches.keys();
+        await Promise.all(
+          keys
+            .filter(
+              (key) =>
+                key.startsWith("app-") ||
+                key.startsWith("cdn-") ||
+                key.endsWith(scope),
+            )
+            .map((key) => caches.delete(key)),
+        );
+        const clients = await self.clients.matchAll({ type: "window" });
+        await Promise.allSettled(
+          clients.map((client) => {
+            const url = new URL(client.url);
+            const path = url.pathname.replace(/^\/code-to-markup/, "");
+            return client.navigate(
+              new URL(path + url.search + url.hash, NEW_ORIGIN).href,
+            );
+          }),
+        );
+        await self.registration.unregister();
+      })(),
+    );
+  });
+} else if (workbox) {
+  const APP_CACHE = "app-v8";
   const CDN_CACHE = "cdn-v1";
 
-  // Dynamically determine base path
-  // For GitHub Pages: /code-to-markup/, for local dev: /
+  // Empty at the domain root, "/code-to-markup" when served under that path
   const BASE_PATH = self.location.pathname.replace(/\/sw\.js$/, "") || "";
   const PRECACHE_RESOURCES = [
     { url: `${BASE_PATH}/index.html`, revision: APP_CACHE },

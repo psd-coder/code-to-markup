@@ -3,6 +3,16 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    if (location.hostname === "psd-coder.github.io") {
+      location.replace(
+        "https://code-to-markup.psdcoder.dev" +
+        location.pathname.replace(/^\/code-to-markup/, "") +
+        location.search +
+        location.hash
+      );
+    }
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>
     Code to Markup - Syntax Highlighting for Static Pages
@@ -19,8 +29,9 @@
   <meta property="og:description"
     content="Transform your code into beautifully highlighted markup for your website or blog with customizable themes and multiple language support." />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://psd-coder.github.io/code-to-markup/" />
-  <meta property="og:image" content="https://psd-coder.github.io/code-to-markup/og-image.png" />
+  <link rel="canonical" href="https://code-to-markup.psdcoder.dev/" />
+  <meta property="og:url" content="https://code-to-markup.psdcoder.dev/" />
+  <meta property="og:image" content="https://code-to-markup.psdcoder.dev/og-image.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Code to Markup Converter" />
   <meta name="twitter:description"
